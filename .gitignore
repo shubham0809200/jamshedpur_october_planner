@@ -1,0 +1,3 @@
+# Plain-text plans: never commit. Only the encrypted plans.enc.js is published.
+private/
+.DS_Store

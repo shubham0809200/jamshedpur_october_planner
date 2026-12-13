@@ -1,382 +1,26 @@
-const plans = {
-  w1: {
-    title: "Weekend 1 — Sunday Reset",
-    days: [
-      {
-        date: "Sun, Oct 4",
-        cost: 1300,
-        steps: [
-          [
-            "3:30 PM",
-            "Leave Dimna",
-            "Get ready properly. Wear something you feel good in. Take your phone, earphones, water and some cash. No work laptop.",
-            null,
-          ],
-          [
-            "4:00 PM",
-            "Jubilee Park",
-            "Walk around slowly for 1–1.5 hours. Take 5 good photos, sit for 15–20 minutes, listen to music and take one proper photo of yourself.",
-            "https://www.google.com/maps/search/?api=1&query=Jubilee+Park+Jamshedpur",
-          ],
-          [
-            "5:30 PM",
-            "Jubilee Park Walk",
-            "Aim for around 3 km of comfortable walking. Do not force 5 km. The goal is to enjoy the evening.",
-            "https://www.google.com/maps/search/?api=1&query=Jubilee+Park+Jamshedpur",
-          ],
-          [
-            "6:15 PM",
-            "Jubilee Park → Bistupur",
-            "Take a short ride toward Bistupur rather than making the journey unnecessarily tiring.",
-            "https://www.google.com/maps/dir/?api=1&origin=Jubilee+Park+Jamshedpur&destination=Bistupur+Jamshedpur",
-          ],
-          [
-            "6:30 PM",
-            "Explore Bistupur",
-            "Walk around for 45–60 minutes. Browse shops and interesting places without feeling like you need to buy anything.",
-            "https://www.google.com/maps/search/?api=1&query=Bistupur+Jamshedpur",
-          ],
-          [
-            "7:00 PM",
-            "Small Social Challenge",
-            "Talk to one new person. Ask something simple like: 'Bhai, idhar koi achha café hai?' or 'Is this place usually this busy on Sundays?'",
-            null,
-          ],
-          [
-            "7:30 PM",
-            "Café Time",
-            "Get a coffee or tea and something small to eat. Sit for around 45 minutes. Read your book, listen to music or just watch the city. No work.",
-            "https://www.google.com/maps/search/?api=1&query=Brown+Town+Roastery+Cafe+Bistupur",
-          ],
-          [
-            "8:15 PM",
-            "Dinner",
-            "Have a simple dinner somewhere you haven't tried before. Keep the budget around ₹300–500.",
-            "https://www.google.com/maps/search/?api=1&query=restaurants+Bistupur+Jamshedpur",
-          ],
-          [
-            "9:00 PM",
-            "Bistupur Evening Walk",
-            "Walk around the busy Bistupur area for 30–40 minutes. Look at the shops, people and city lights. No scrolling while walking.",
-            "https://www.google.com/maps/search/?api=1&query=Bistupur+Jamshedpur",
-          ],
-          [
-            "9:45 PM",
-            "Return to Dimna",
-            "Head home. Before sleeping, select only 3–5 photos from the day and add them to your October 2026 memory album.",
-            "https://www.google.com/maps/dir/?api=1&origin=Bistupur+Jamshedpur&destination=Dimna+Jamshedpur",
-          ],
-          [
-            "10:15 PM",
-            "October Memory",
-            "Write one line in your Notes: 'October 4 — First day I actually went out instead of working.' Then stop thinking about work.",
-            null,
-          ],
-        ],
-      },
-    ],
-  },
-  w2: {
-    title: "Weekend 2 — Puja + culture",
-    days: [
-      {
-        date: "Sat, Oct 10",
-        cost: 900,
-        steps: [
-          [
-            "4:30 PM",
-            "Dimna → Sakchi",
-            "Head toward Sakchi and park/ride once. Avoid trying to cover the whole city.",
-            "https://www.google.com/maps/dir/?api=1&origin=Dimna+Jamshedpur&destination=Sakchi+Jamshedpur",
-          ],
-          [
-            "5:15 PM",
-            "Sakchi Market",
-            "Walk the market. Street food + people + lights. Keep your phone in your pocket for part of the walk.",
-            "https://www.google.com/maps/search/?api=1&query=Sakchi+Market+Jamshedpur",
-          ],
-          [
-            "6:30 PM",
-            "Ramleela Maidan",
-            "See the 104th Ramleela Utsav. The event is scheduled Oct 10–20.",
-            "https://www.google.com/maps/search/?api=1&query=Ramleela+Maidan+Sakchi+Jamshedpur",
-          ],
-          [
-            "8:15 PM",
-            "Sakchi → selected Puja pandals",
-            "Pick 2–3 pandals only. Walk between nearby ones rather than chasing every pandal.",
-            "https://www.google.com/maps/search/?api=1&query=Durga+Puja+Pandal+Jamshedpur",
-          ],
-          [
-            "10:00 PM",
-            "Food → Dimna",
-            "Simple dinner and home. Photos into album before sleeping.",
-            null,
-          ],
-        ],
-      },
-      {
-        date: "Sun, Oct 11",
-        cost: 500,
-        steps: [
-          [
-            "4:00 PM",
-            "Dimna → Jubilee Park",
-            "Slow Sunday. No checklist pressure.",
-            "https://www.google.com/maps/dir/?api=1&origin=Dimna+Jamshedpur&destination=Jubilee+Park+Jamshedpur",
-          ],
-          [
-            "5:00 PM",
-            "Jubilee Park",
-            "Walk, sit, read. Aim for 4–5 km total walking if your body feels good.",
-            "https://www.google.com/maps/search/?api=1&query=Jubilee+Park+Jamshedpur",
-          ],
-          [
-            "7:00 PM",
-            "Bistupur café",
-            "Tea/coffee + light food. Try writing 3 things you enjoyed this weekend.",
-            "https://www.google.com/maps/search/?api=1&query=Cafe+Regal+Bistupur+Jamshedpur",
-          ],
-          [
-            "8:30 PM",
-            "Dimna",
-            "Go home and rest. Monday is work, but Sunday evening belongs to you.",
-            null,
-          ],
-        ],
-      },
-    ],
-  },
-  w3: {
-    title: "Festival weekend — Dandiya + Durga Puja",
-    days: [
-      {
-        date: "Thu, Oct 15",
-        cost: 700,
-        steps: [
-          [
-            "5:00 PM",
-            "Dimna → Sidhgora",
-            "Leave with enough time for traffic.",
-            "https://www.google.com/maps/dir/?api=1&origin=Dimna+Jamshedpur&destination=Birsa+Munda+Town+Hall+Ground+Sidhgora+Jamshedpur",
-          ],
-          [
-            "6:00 PM",
-            "Dandiya Mania 2026",
-            "Dandiya, DJ, food stalls, photo booth and mocktails. No alcohol needed. Ticket listed from ₹269.",
-            "https://www.google.com/maps/search/?api=1&query=Birsa+Munda+Town+Hall+Ground+Sidhgora+Jamshedpur",
-          ],
-          [
-            "9:00 PM",
-            "Sidhgora → Dimna",
-            "Head home after the event. Save one good photo as your Oct 15 memory.",
-            null,
-          ],
-        ],
-      },
-      {
-        date: "Sat, Oct 17",
-        cost: 1400,
-        steps: [
-          [
-            "6:30 AM",
-            "Dimna → Dalma",
-            "Early start. Dalma is the nature/adventure part of the weekend.",
-            "https://www.google.com/maps/dir/?api=1&origin=Dimna+Jamshedpur&destination=Dalma+Wildlife+Sanctuary",
-          ],
-          [
-            "7:00 AM",
-            "Dalma Wildlife Sanctuary",
-            "Explore at an easy pace. Do not force a long trek; follow current local access/safety guidance.",
-            "https://www.google.com/maps/search/?api=1&query=Dalma+Wildlife+Sanctuary",
-          ],
-          [
-            "10:30 AM",
-            "Dalma → home",
-            "Breakfast/lunch and rest. This is intentionally a long break.",
-            "https://www.google.com/maps/dir/?api=1&origin=Dalma+Wildlife+Sanctuary&destination=Dimna+Jamshedpur",
-          ],
-          [
-            "5:00 PM",
-            "Dimna → Bistupur",
-            "Dress well and go back out for the evening.",
-            "https://www.google.com/maps/dir/?api=1&origin=Dimna+Jamshedpur&destination=Bistupur+Jamshedpur",
-          ],
-          [
-            "6:30 PM",
-            "Durga Puja / cultural evening",
-            "Pick 2–3 major pandals or a cultural programme. Main Jamshedpur Puja period is Oct 17–21.",
-            "https://www.google.com/maps/search/?api=1&query=Durga+Puja+Pandal+Jamshedpur",
-          ],
-          [
-            "9:00 PM",
-            "Dinner + café",
-            "Choose a non-alcohol-focused café. Coffee, food and conversation. Try talking to someone new.",
-            "https://www.google.com/maps/search/?api=1&query=Brown+Town+Roastery+Cafe+Bistupur",
-          ],
-          ["10:30 PM", "Dimna", "Home, photos, sleep.", null],
-        ],
-      },
-      {
-        date: "Sun, Oct 18",
-        cost: 700,
-        steps: [
-          [
-            "4:30 PM",
-            "Dimna → Marine Drive",
-            "Easy evening drive/ride toward Sonari.",
-            "https://www.google.com/maps/dir/?api=1&origin=Dimna+Jamshedpur&destination=Marine+Drive+Jamshedpur",
-          ],
-          [
-            "5:30 PM",
-            "Marine Drive",
-            "Walk and watch the sunset. Aim for 3–5 km walking if comfortable.",
-            "https://www.google.com/maps/search/?api=1&query=Marine+Drive+Jamshedpur",
-          ],
-          [
-            "7:00 PM",
-            "Sonari → Bistupur",
-            "Move toward Bistupur for food and city lights.",
-            "https://www.google.com/maps/dir/?api=1&origin=Marine+Drive+Jamshedpur&destination=Bistupur+Jamshedpur",
-          ],
-          [
-            "8:00 PM",
-            "Café + dinner",
-            "No alcohol plan. Coffee/mocktail + dinner. Keep it under ₹500–700.",
-            "https://www.google.com/maps/search/?api=1&query=Le+Bon+Bakery+Cafe+Bistupur+Jamshedpur",
-          ],
-          ["9:30 PM", "Dimna", "Home and recharge.", null],
-        ],
-      },
-    ],
-  },
-  w4: {
-    title: "Weekend 4 — Dimna sunset + city night",
-    days: [
-      {
-        date: "Sat, Oct 24",
-        cost: 1200,
-        steps: [
-          [
-            "3:00 PM",
-            "Dimna home → Dimna Lake",
-            "Start locally. You live in Dimna, so make this your no-excuse weekend.",
-            "https://www.google.com/maps/search/?api=1&query=Dimna+Lake+Jamshedpur",
-          ],
-          [
-            "3:30 PM",
-            "Dimna Lake",
-            "Walk around the lake/viewpoint. Sit, take photos, no work. Aim for 4–5 km total walking only if comfortable.",
-            "https://www.google.com/maps/search/?api=1&query=Dimna+Lake+View+Point",
-          ],
-          [
-            "5:15 PM",
-            "Sunset memory",
-            "Take the one signature October photo: you + lake + hills. Stay for the changing light.",
-            "https://www.google.com/maps/search/?api=1&query=Dimna+Lake+View+Point",
-          ],
-          [
-            "6:30 PM",
-            "Dimna → Marine Drive",
-            "Night-drive route toward the city.",
-            "https://www.google.com/maps/dir/?api=1&origin=Dimna+Lake+Jamshedpur&destination=Marine+Drive+Jamshedpur",
-          ],
-          [
-            "7:30 PM",
-            "Marine Drive",
-            "Walk, city lights, photos. Keep the phone down for 20 minutes.",
-            "https://www.google.com/maps/search/?api=1&query=Marine+Drive+Jamshedpur",
-          ],
-          [
-            "8:30 PM",
-            "Dinner in Bistupur",
-            "Pick a café/restaurant rather than a bar. Finish the night with dessert or coffee.",
-            "https://www.google.com/maps/search/?api=1&query=Cafe+Regal+Bistupur+Jamshedpur",
-          ],
-          ["10:00 PM", "Dimna", "Home.", null],
-        ],
-      },
-      {
-        date: "Sun, Oct 25",
-        cost: 500,
-        steps: [
-          [
-            "4:00 PM",
-            "Dimna → Bistupur",
-            "Choose one spontaneous activity: movie, gaming, bookstore or café.",
-            "https://www.google.com/maps/dir/?api=1&origin=Dimna+Jamshedpur&destination=Bistupur+Jamshedpur",
-          ],
-          [
-            "5:00 PM",
-            "P&M Mall / Bistupur",
-            "Do something you normally wouldn't. Give yourself ₹500 and no work.",
-            "https://www.google.com/maps/search/?api=1&query=P%26M+Mall+Jamshedpur",
-          ],
-          [
-            "7:30 PM",
-            "Café",
-            "Read, journal, or talk to someone. One hour with no scrolling.",
-            "https://www.google.com/maps/search/?api=1&query=Brewers+The+Coffee+Bar+Bistupur+Jamshedpur",
-          ],
-          ["9:00 PM", "Dimna", "End the weekend early.", null],
-        ],
-      },
-    ],
-  },
-  w5: {
-    title: "Oct 31 — End the month properly",
-    days: [
-      {
-        date: "Sat, Oct 31",
-        cost: 1300,
-        steps: [
-          [
-            "5:00 PM",
-            "Get ready at home",
-            "Dress properly. This is the final October memory night.",
-            "https://www.google.com/maps/dir/?api=1&origin=Dimna+Jamshedpur&destination=Jubilee+Park+Jamshedpur",
-          ],
-          [
-            "6:00 PM",
-            "Jubilee Park",
-            "Take the final proper portrait. Compare it with your Oct 3 photo.",
-            "https://www.google.com/maps/search/?api=1&query=Jubilee+Park+Jamshedpur",
-          ],
-          [
-            "7:00 PM",
-            "Bistupur",
-            "Walk through the streets and choose dinner based on what looks interesting.",
-            "https://www.google.com/maps/search/?api=1&query=Bistupur+Jamshedpur",
-          ],
-          [
-            "8:30 PM",
-            "Dinner + dessert/coffee",
-            "Celebrate finishing the month. No alcohol required.",
-            "https://www.google.com/maps/search/?api=1&query=TAN+COFFEE+Jamshedpur",
-          ],
-          [
-            "9:30 PM",
-            "Night walk",
-            "Walk 2–3 km in a safe, busy area. Don't force 5 km late at night.",
-            "https://www.google.com/maps/search/?api=1&query=Bistupur+Jamshedpur",
-          ],
-          [
-            "10:30 PM",
-            "October memory reel",
-            "Go home. Pick 20–30 photos from the month and make a 30–60 second reel. Then stop working.",
-            "https://www.google.com/maps/dir/?api=1&origin=Bistupur+Jamshedpur&destination=Dimna+Jamshedpur",
-          ],
-        ],
-      },
-    ],
-  },
-};
+// Month data lives in months/*.js. Each of those files calls addMonth(...).
+// This file only renders whatever months were added.
 
 const key = "jamshedpur-october-progress";
+const viewKey = "jamshedpur-planner-view";
 let state = JSON.parse(localStorage.getItem(key) || "{}");
 
+// Progress saved before multi-month support used ids like "w1-0-0" (all October 2026).
+// Prefix them with the month so they keep working.
+(function migrateOldProgress() {
+  let changed = false;
+  for (const id of Object.keys(state)) {
+    if (/^w\d+-\d+-\d+$/.test(id)) {
+      state[`2026-10-${id}`] = state[id];
+      delete state[id];
+      changed = true;
+    }
+  }
+  if (changed) localStorage.setItem(key, JSON.stringify(state));
+})();
+
 function esc(s) {
-  return s.replace(
+  return String(s).replace(
     /[&<>"']/g,
     (c) =>
       ({
@@ -388,26 +32,117 @@ function esc(s) {
       })[c],
   );
 }
+function rupees(n) {
+  return `₹${n.toLocaleString("en-IN")}`;
+}
 function maps(q) {
   return q
-    ? `<a class="map-btn" target="_blank" rel="noopener" href="${q}">Open in Maps ↗</a>`
+    ? `<a class="map-btn" target="_blank" rel="noopener" href="${esc(q)}">Open in Maps ↗</a>`
     : "";
 }
+
+let current = JSON.parse(localStorage.getItem(viewKey) || "{}");
+
+function saveView() {
+  localStorage.setItem(viewKey, JSON.stringify(current));
+}
+
+function renderMonthPicker() {
+  const ids = Object.keys(months).sort();
+  const picker = document.getElementById("monthPicker");
+  picker.innerHTML = ids
+    .map(
+      (id) =>
+        `<button class="month-btn${id === current.month ? " active" : ""}" data-month="${esc(id)}">${esc(months[id].label)}</button>`,
+    )
+    .join("");
+  picker.hidden = ids.length < 2;
+  picker.querySelectorAll(".month-btn").forEach((b) =>
+    b.addEventListener("click", () => selectMonth(b.dataset.month)),
+  );
+}
+
+function selectMonth(id) {
+  const m = months[id];
+  current.month = id;
+  const hasDiary = m.diary && m.diary.length;
+  if (!m.weeks[current.week] && !(current.week === "diary" && hasDiary))
+    current.week = Object.keys(m.weeks)[0];
+  saveView();
+
+  document.title = `${m.city} ${m.label} — Weekend Planner`;
+  document.getElementById("eyebrow").textContent =
+    `${m.label} • ${m.city}${m.radius ? " • " + m.radius : ""}`.toUpperCase();
+  document.getElementById("headline").textContent = m.headline;
+  document.getElementById("intro").textContent = m.intro;
+  document.getElementById("budgetLabel").textContent = `${m.label} target`;
+  document.getElementById("budgetMax").textContent = `${rupees(m.budget)} max`;
+  document.getElementById("startPoint").textContent = `${m.start}, ${m.city}`;
+  document.getElementById("rulesTitle").textContent = `Your ${m.label} rules`;
+
+  document.getElementById("weekPicker").innerHTML = Object.entries(m.weeks)
+    .map(
+      ([wk, w]) =>
+        `<button class="week-btn" data-week="${esc(wk)}">${esc(w.tab || w.title)}</button>`,
+    )
+    .join("") +
+    (m.diary && m.diary.length
+      ? `<button class="week-btn diary-btn" data-week="diary">📓 What I did</button>`
+      : "");
+  document
+    .querySelectorAll(".week-btn")
+    .forEach((b) => b.addEventListener("click", () => render(b.dataset.week)));
+
+  renderMonthPicker();
+  render(current.week);
+}
+
+// Optional 5th item of a step: { route, travel, do: [...], spend, tip }
+function stepDetails(x) {
+  if (!x) return "";
+  let h = "";
+  if (x.route) h += `<div class="detail"><b>🛣 Route</b> ${esc(x.route)}</div>`;
+  if (x.travel) h += `<div class="detail"><b>🛵 Getting there</b> ${esc(x.travel)}</div>`;
+  if (x.do && x.do.length)
+    h += `<div class="detail"><b>📍 What to do</b><ul>${x.do.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`;
+  const chips = [];
+  if (x.time) chips.push(`⏱ ${esc(x.time)}`);
+  if (x.spend) chips.push(`💰 ${esc(x.spend)}`);
+  if (chips.length) h += `<div class="chips">${chips.map((c) => `<span class="chip">${c}</span>`).join("")}</div>`;
+  if (x.tip) h += `<div class="tip">💡 ${esc(x.tip)}</div>`;
+  return h;
+}
+// Optional day fields: distance, carry: [...], note
+function dayDetails(d) {
+  let h = "";
+  if (d.note) h += `<p class="action day-note">${esc(d.note)}</p>`;
+  if (d.carry && d.carry.length)
+    h += `<div class="carry"><b>🎒 Carry:</b> ${d.carry.map(esc).join(" • ")}</div>`;
+  return h;
+}
+
 function render(week) {
+  const m = months[current.month];
+  current.week = week;
+  saveView();
   document
     .querySelectorAll(".week-btn")
     .forEach((b) => b.classList.toggle("active", b.dataset.week === week));
-  const p = plans[week];
+  if (week === "diary") {
+    updateBudget();
+    return renderDiary(m);
+  }
+  const p = m.weeks[week];
   document.getElementById("plan").innerHTML =
-    `<div class="day"><h2>${esc(p.title)}</h2><p class="day-meta">Starting point: Dimna • Check each step when done.</p></div>` +
+    `<div class="day"><h2>${esc(p.title)}</h2><p class="day-meta">Starting point: ${esc(m.start)} • Check each step when done.</p></div>` +
     p.days
       .map(
         (d, di) =>
-          `<article class="day"><div class="day-head"><div><h2>${esc(d.date)}</h2><div class="day-meta">${d.steps.length} stops • relaxed pace • no alcohol plan</div></div><div class="day-cost">₹${d.cost} target</div></div><div class="route">${d.steps
+          `<article class="day"><div class="day-head"><div><h2>${esc(d.date)}</h2><div class="day-meta">${d.steps.length} stops${d.distance ? " • " + esc(d.distance) : ""} • no alcohol plan</div></div><div class="day-cost">${rupees(d.cost)} target</div></div>${dayDetails(d)}<div class="route">${d.steps
             .map((s, i) => {
-              const id = `${week}-${di}-${i}`,
-                checked = !!state[id];
-              return `<div class="step"><div class="dot">${i + 1}</div><div><div class="time">${esc(s[0])}</div><div class="place">${esc(s[1])}</div><div class="action">${esc(s[2])}</div>${s[2].toLowerCase().includes("walk") ? '<span class="walk">🚶 Walking segment</span>' : ""}<div class="buttons">${maps(s[3])}</div><div class="check"><label><input type="checkbox" data-id="${id}" ${checked ? "checked" : ""}> Done</label></div></div></div>`;
+              const id = `${m.id}-${week}-${di}-${i}`,
+                checked = id in state ? !!state[id] : !!d.completed;
+              return `<div class="step"><div class="dot">${i + 1}</div><div><div class="time">${esc(s[0])}</div><div class="place">${esc(s[1])}</div>${s[2] ? `<div class="action">${esc(s[2])}</div>` : ""}${(s[2] || "").toLowerCase().includes("walk") ? '<span class="walk">🚶 Walking segment</span>' : ""}${stepDetails(s[4])}<div class="buttons">${maps(s[3])}</div><div class="check"><label><input type="checkbox" data-id="${id}" ${checked ? "checked" : ""}> Done</label></div></div></div>`;
             })
             .join("")}</div></article>`,
       )
@@ -421,15 +156,166 @@ function render(week) {
   );
   updateBudget();
 }
+
+const diaryKinds = {
+  outing: { icon: "🚶", label: "Went out" },
+  trip: { icon: "🧳", label: "Away" },
+  family: { icon: "🏠", label: "Family" },
+  none: { icon: "·", label: "Stayed in" },
+};
+
+function renderDiary(m) {
+  const outings = m.diary.filter((e) => e.kind === "outing").length;
+  document.getElementById("plan").innerHTML =
+    `<div class="day"><h2>What I actually did — ${esc(m.label)}</h2><p class="day-meta">${outings} outing${outings === 1 ? "" : "s"} • the plan is in the other tabs, this is what really happened.</p></div>` +
+    m.diary
+      .map((e) => {
+        const k = diaryKinds[e.kind] || diaryKinds.outing;
+        const stops = (e.stops || [])
+          .map(
+            (s, i) =>
+              `<div class="step"><div class="dot">${i + 1}</div><div><div class="place">${esc(s[0])}</div>${s[1] ? `<div class="action">${esc(s[1])}</div>` : ""}<div class="buttons">${maps(s[2])}</div></div></div>`,
+          )
+          .join("");
+        return `<article class="day diary-entry diary-${esc(e.kind || "outing")}"><div class="day-head"><div><h2>${esc(e.date)}</h2><div class="day-meta">${esc(e.title)}</div></div><div class="day-cost">${k.icon} ${k.label}</div></div>${e.note ? `<p class="action diary-note">${esc(e.note)}</p>` : ""}${stops ? `<div class="route">${stops}</div>` : ""}</article>`;
+      })
+      .join("");
+}
+
 function updateBudget() {
-  let total = Object.keys(plans).reduce(
-    (a, k) => a + plans[k].days.reduce((b, d) => b + d.cost, 0),
+  const m = months[current.month];
+  const total = Object.values(m.weeks).reduce(
+    (a, w) => a + w.days.reduce((b, d) => b + d.cost, 0),
     0,
   );
-  document.getElementById("spentText").textContent =
-    `₹${total.toLocaleString("en-IN")} planned`;
+  document.getElementById("spentText").textContent = `${rupees(total)} planned`;
 }
-document
-  .querySelectorAll(".week-btn")
-  .forEach((b) => b.addEventListener("click", () => render(b.dataset.week)));
-render("w1");
+
+// Start on the last month viewed; otherwise the current calendar month if it
+// has a plan; otherwise the latest month.
+function startApp() {
+  const ids = Object.keys(months).sort();
+  if (!ids.length) {
+    document.getElementById("plan").innerHTML =
+      '<div class="day"><h2>No months yet</h2><p class="day-meta">Add a file in private/months/ (copy _template.js), then run node tools/encrypt.mjs.</p></div>';
+    return;
+  }
+  const now = new Date();
+  const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+  const first = months[current.month]
+    ? current.month
+    : months[thisMonth]
+      ? thisMonth
+      : ids[ids.length - 1];
+  selectMonth(first);
+}
+
+// ---------------------------------------------------------------------------
+// Unlock. Plans are AES-256-GCM encrypted in plans.enc.js; the key comes from
+// PBKDF2-SHA256 over "password1\npassword2" (see tools/encrypt.mjs).
+// After a successful unlock the derived key is kept in localStorage so normal
+// reloads stay open. A hard refresh (Cmd/Ctrl+Shift+R) bypasses the service
+// worker; when that happens we forget the key and lock again.
+// ---------------------------------------------------------------------------
+const keyStore = "planner-unlock-key";
+const b64ToBytes = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
+const bytesToB64 = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
+
+async function deriveKey(pw1, pw2, enc) {
+  const base = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(pw1.trim() + "\n" + pw2.trim()),
+    "PBKDF2",
+    false,
+    ["deriveKey"],
+  );
+  return crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: b64ToBytes(enc.salt), iterations: enc.iterations, hash: "SHA-256" },
+    base,
+    { name: "AES-GCM", length: 256 },
+    true,
+    ["decrypt"],
+  );
+}
+
+async function decryptPlans(key, enc) {
+  const plain = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: b64ToBytes(enc.iv) },
+    key,
+    b64ToBytes(enc.data),
+  );
+  // The decrypted text is the month files; they call addMonth(...).
+  new Function(new TextDecoder().decode(plain))();
+}
+
+function openApp() {
+  document.body.classList.remove("locked");
+  startApp();
+}
+
+function lock() {
+  localStorage.removeItem(keyStore);
+  location.reload();
+}
+
+// Normal reload → page is controlled by the service worker.
+// Hard refresh → browser skips the service worker, so controller is null.
+function isHardRefresh() {
+  return (
+    "serviceWorker" in navigator &&
+    location.protocol.startsWith("http") &&
+    !navigator.serviceWorker.controller
+  );
+}
+
+function registerWorker() {
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+(async function unlockOnLoad() {
+  const enc = window.ENCRYPTED_PLANS;
+  document.getElementById("lockBtn").addEventListener("click", lock);
+  if (!enc) {
+    document.getElementById("lockError").textContent = "plans.enc.js is missing. Run: node tools/encrypt.mjs";
+    document.getElementById("lockError").hidden = false;
+    return;
+  }
+
+  // Try the remembered key first.
+  const saved = localStorage.getItem(keyStore);
+  if (saved && isHardRefresh()) {
+    localStorage.removeItem(keyStore);
+  } else if (saved) {
+    try {
+      const key = await crypto.subtle.importKey("raw", b64ToBytes(saved), "AES-GCM", false, ["decrypt"]);
+      await decryptPlans(key, enc);
+      registerWorker();
+      return openApp();
+    } catch {
+      localStorage.removeItem(keyStore); // plans were re-encrypted or key is stale
+    }
+  }
+
+  const form = document.getElementById("lockForm");
+  const err = document.getElementById("lockError");
+  const btn = document.getElementById("unlockBtn");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    btn.disabled = true;
+    btn.textContent = "Unlocking…";
+    try {
+      const key = await deriveKey(form.pw1.value, form.pw2.value, enc);
+      await decryptPlans(key, enc);
+      localStorage.setItem(keyStore, bytesToB64(await crypto.subtle.exportKey("raw", key)));
+      form.reset();
+      registerWorker();
+      openApp();
+    } catch {
+      err.hidden = false;
+      btn.disabled = false;
+      btn.textContent = "Unlock";
+    }
+  });
+})();
